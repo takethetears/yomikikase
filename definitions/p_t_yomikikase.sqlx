@@ -1,0 +1,117 @@
+config {
+  type: "table",
+  schema: "02_preprocess",
+  description: "縦持ち_読み聞かせ履歴テーブル",
+}
+
+SELECT
+  CASE
+    WHEN EXTRACT(MONTH FROM execution_date) >= 4 THEN EXTRACT(YEAR FROM execution_date)
+    ELSE EXTRACT(YEAR FROM execution_date) - 1
+  END AS fy,
+  execution_date,
+  staff_name,
+  grade,
+  class,
+  book_title_1 AS book_title,
+  feedback_1 AS feedback,
+  CAST(recommendation_1 AS STRING) AS recommendation
+FROM
+  ${ref("z_t_yomikikase")}
+WHERE
+  book_title_1 IS NOT NULL
+
+UNION ALL
+
+SELECT
+  CASE
+    WHEN EXTRACT(MONTH FROM execution_date) >= 4 THEN EXTRACT(YEAR FROM execution_date)
+    ELSE EXTRACT(YEAR FROM execution_date) - 1
+  END AS fy,
+  execution_date,
+  staff_name,
+  grade,
+  class,
+  book_title_2 AS book_title,
+  feedback_2 AS feedback,
+  CAST(recommendation_2 AS STRING) AS recommendation
+FROM
+  ${ref("z_t_yomikikase")}
+WHERE
+  book_title_2 IS NOT NULL
+
+UNION ALL
+
+SELECT
+  CASE
+    WHEN EXTRACT(MONTH FROM execution_date) >= 4 THEN EXTRACT(YEAR FROM execution_date)
+    ELSE EXTRACT(YEAR FROM execution_date) - 1
+  END AS fy,
+  execution_date,
+  staff_name,
+  grade,
+  class,
+  book_title_3 AS book_title,
+  feedback_3 AS feedback,
+  CAST(recommendation_3 AS STRING) AS recommendation
+FROM
+  ${ref("z_t_yomikikase")}
+WHERE
+  book_title_3 IS NOT NULL
+
+UNION ALL
+
+SELECT
+  CASE
+    WHEN EXTRACT(MONTH FROM execution_date) >= 4 THEN EXTRACT(YEAR FROM execution_date)
+    ELSE EXTRACT(YEAR FROM execution_date) - 1
+  END AS fy,
+  execution_date,
+  staff_name,
+  grade,
+  class,
+  book_title_4 AS book_title,
+  feedback_4 AS feedback,
+  recommendation_4 AS recommendation
+FROM
+  ${ref("z_t_yomikikase")}
+WHERE
+  book_title_4 IS NOT NULL
+
+UNION ALL
+
+SELECT
+  CASE
+    WHEN EXTRACT(MONTH FROM execution_date) >= 4 THEN EXTRACT(YEAR FROM execution_date)
+    ELSE EXTRACT(YEAR FROM execution_date) - 1
+  END AS fy,
+  execution_date,
+  staff_name,
+  grade,
+  class,
+  book_title_5 AS book_title,
+  feedback_5 AS feedback,
+  recommendation_5 AS recommendation
+FROM
+  ${ref("z_t_yomikikase")}
+WHERE
+  book_title_5 IS NOT NULL
+
+UNION ALL
+
+SELECT
+  CASE
+    WHEN EXTRACT(MONTH FROM execution_date) >= 4 THEN EXTRACT(YEAR FROM execution_date)
+    ELSE EXTRACT(YEAR FROM execution_date) - 1
+  END AS fy,
+  execution_date,
+  staff_name,
+  grade,
+  class,
+  book_title_6 AS book_title,
+  feedback_6 AS feedback,
+  recommendation_6 AS recommendation
+FROM
+  ${ref("z_t_yomikikase")}
+WHERE
+  book_title_6 IS NOT NULL
