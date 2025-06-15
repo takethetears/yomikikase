@@ -1,7 +1,8 @@
 config {
   type: "table",
   schema: "02_preprocess",
-  description: "縦持ち_読み聞かせ履歴テーブル",
+  description: "整形_読み聞かせ履歴テーブル",
+
 }
 
 SELECT

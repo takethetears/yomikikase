@@ -1,0 +1,21 @@
+config {
+  type: "table",
+  schema: "02_preprocess",
+  description: "クレンジング_手打ち読み聞かせ履歴テーブル",
+
+}
+
+SELECT
+  CASE
+    WHEN EXTRACT(MONTH FROM execution_date) >= 4 THEN EXTRACT(YEAR FROM execution_date)
+    ELSE EXTRACT(YEAR FROM execution_date) - 1
+  END AS fy,
+  execution_date,
+  staff_name,
+  grade,
+  class,
+  book_title,
+  feedback,
+  CAST(recommendation AS STRING) AS recommendation
+FROM
+  ${ref("z_t_yomikikase_teuchi")}
