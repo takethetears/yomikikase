@@ -1,0 +1,18 @@
+config {
+  type: "table",
+  schema: "03_unification",
+  description: "統合_読み聞かせ履歴テーブル",
+
+}
+
+SELECT
+  *
+FROM
+  ${ref("p_t_yomikikase")}
+
+UNION ALL
+
+SELECT
+  *
+FROM
+  ${ref("p_t_yomikikase_teuchi")}
