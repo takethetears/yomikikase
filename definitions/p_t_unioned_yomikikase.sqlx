@@ -1,6 +1,6 @@
 config {
   type: "table",
-  schema: "03_unification",
+  schema: "02_preprocess",
   description: "統合_読み聞かせ履歴テーブル",
 
 }
