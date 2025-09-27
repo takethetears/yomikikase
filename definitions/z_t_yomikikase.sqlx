@@ -1,8 +1,0 @@
-config {
-  type: "declaration",
-  schema: "01_import",
-  description: "読み聞かせ履歴"
-}
-
-
--- https://docs.google.com/spreadsheets/d/1JIRnXMHRpvp4Z0SeScBE1gd78SLdHdKaopq0uBA4mlw/edit?gid=224652340#gid=224652340

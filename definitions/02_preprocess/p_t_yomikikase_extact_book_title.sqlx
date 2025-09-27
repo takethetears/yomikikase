@@ -1,0 +1,13 @@
+config {
+  type: "table",
+  schema: "02_preprocess",
+  description: "書籍名とISBNを抽出"
+}
+
+SELECT DISTINCT
+  book_title,
+  isbn_code
+FROM
+  ${ref("p_t_unioned_yomikikase")}
+QUALIFY
+  COUNT(1) OVER(PARTITION BY book_title ORDER BY isbn_code DESC) = 1

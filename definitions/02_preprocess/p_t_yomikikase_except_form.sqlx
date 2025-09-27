@@ -1,7 +1,7 @@
 config {
   type: "table",
   schema: "02_preprocess",
-  description: "クレンジング_手打ち読み聞かせ履歴テーブル",
+  description: "読み聞かせ履歴（フォーム入力以外）の整形",
 
 }
 
@@ -15,7 +15,10 @@ SELECT
   grade,
   class,
   book_title,
+  isbn_code,
   feedback,
   CAST(recommendation AS STRING) AS recommendation
 FROM
-  ${ref("z_t_yomikikase_teuchi")}
+  ${ref("z_t_yomikikase_except_form")}
+WHERE
+  NOT (book_title IS NULL AND isbn_code IS NULL)

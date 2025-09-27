@@ -1,5 +1,5 @@
 config {
   type: "declaration",
   schema: "01_import",
-  description: "手打ち読み聞かせ履歴"
+  description: "読み聞かせ履歴"
 }

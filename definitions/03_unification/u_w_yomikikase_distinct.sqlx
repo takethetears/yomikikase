@@ -1,0 +1,7 @@
+config {
+  type: "table",
+  schema: "03_unification",
+  description: "統合_読み聞かせ履歴テーブル"
+}
+
+SELECT DISTINCT * FROM ${ref("u_w_yomikikase")}
