@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "05_application",
+  name: "a_w_yomikikase",
+  tags: ["weekly_update"],
+  description: "使用された書籍リスト"
+}
+
+SELECT DISTINCT
+  title_official,
+  isbn13,
+  authors,
+  publishers
+FROM
+  ${ref("u_w_yomikikase")}

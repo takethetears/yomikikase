@@ -1,18 +1,10 @@
 config {
   type: "table",
   schema: "03_unification",
+  name: "u_w_yomikikase",
+  tags: ["weekly_update"],
   description: "統合_読み聞かせ履歴テーブル"
 }
-
-WITH reform_master AS
-(
-  SELECT DISTINCT
-    *
-  FROM
-    ${ref("z_m_book_title_with_isbn_publisher")}
-  WHERE
-    is_use
-)
 
 SELECT DISTINCT
   uy.execution_date,
@@ -24,19 +16,18 @@ SELECT DISTINCT
   uy.staff_name,
   uy.grade,
   uy.class,
-  uy.book_title,
-  rm.found_title,
-  rm.author,
-  uy.isbn_code,
-  rm.found_isbn,
-  rm.publisher,
+  uy.title_raw,
+  m.title_official,
+  uy.isbn_raw,
+  m.isbn13,
+  m.authors,
+  m.publishers,
   uy.feedback,
   uy.recommendation
 FROM
   ${ref("p_t_unioned_yomikikase")} AS uy
   LEFT OUTER JOIN
-    reform_master AS rm
+    ${ref("z_m_dim_books")} AS m
     ON
-      uy.book_title = rm.book_title
-      OR uy.isbn_code = rm.isbn
-      OR uy.isbn_code = rm.found_isbn
+      uy.title_raw = m.title_raw
+      OR uy.isbn_raw = m.isbn13

@@ -1,8 +1,9 @@
 config {
   type: "table",
   schema: "02_preprocess",
-  description: "統合_読み聞かせ履歴テーブル",
-
+  name: "p_t_unioned_yomikikase",
+  tags: ["weekly_update"],
+  description: "統合_読み聞かせ履歴テーブル"
 }
 
 WITH unioned AS 
@@ -18,7 +19,7 @@ add_rank AS
 (
   SELECT
     *,
-    ROW_NUMBER() OVER(PARTITION BY execution_date, staff_name, grade, class, book_title, isbn_code ORDER BY execution_date DESC) AS rank  -- 最新日付優先
+    ROW_NUMBER() OVER(PARTITION BY execution_date, staff_name, grade, class, title_raw, isbn_raw ORDER BY execution_date DESC) AS rank  -- 最新日付優先
   FROM
     unioned
 )
@@ -28,8 +29,8 @@ SELECT
   staff_name,
   grade,
   class,
-  book_title,
-  isbn_code,
+  title_raw,
+  isbn_raw,
   feedback,
   recommendation
 FROM

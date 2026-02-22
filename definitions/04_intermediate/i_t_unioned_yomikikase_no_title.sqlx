@@ -1,0 +1,15 @@
+config {
+  type: "table",
+  schema: "04_intermediate",
+  name: "i_t_unioned_yomikikase_no_title",
+  tags: ["weekly_update"],
+  description: "統合_読み聞かせ履歴テーブルでtitle_officialがNULLのレコードを抽出"
+}
+
+
+SELECT DISTINCT
+  title_raw
+FROM
+  ${ref("u_w_yomikikase")}
+WHERE
+  title_official IS NULL

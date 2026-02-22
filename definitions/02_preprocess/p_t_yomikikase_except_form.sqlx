@@ -1,8 +1,9 @@
 config {
   type: "table",
   schema: "02_preprocess",
-  description: "読み聞かせ履歴（フォーム入力以外）の整形",
-
+  name: "p_t_yomikikase_except_form",
+  tags: ["weekly_update"],
+  description: "読み聞かせ履歴（フォーム入力以外）の整形"
 }
 
 SELECT
@@ -14,11 +15,11 @@ SELECT
   staff_name,
   grade,
   class,
-  book_title,
-  isbn_code,
+  title_raw,
+  isbn_raw,
   feedback,
   CAST(recommendation AS STRING) AS recommendation
 FROM
   ${ref("z_t_yomikikase_except_form")}
 WHERE
-  NOT (book_title IS NULL AND isbn_code IS NULL)
+  NOT (title_raw IS NULL AND isbn_raw IS NULL)

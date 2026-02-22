@@ -1,0 +1,6 @@
+config {
+  type: "declaration",
+  schema: "01_import",
+  name: "z_m_dim_books",
+  description: "読み聞かせに使われた本のマスタ"
+}
